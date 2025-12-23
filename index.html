@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello Telegram</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Telegram Web App API -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            text-align: center;
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+        }
+
+        h1 {
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Hello Telegram 👋</h1>
+        <p id="user">Загрузка...</p>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+
+        if (tg.initDataUnsafe?.user) {
+            const user = tg.initDataUnsafe.user;
+            document.getElementById("user").innerText =
+                `Привет, ${user.first_name}!`;
+        } else {
+            document.getElementById("user").innerText =
+                "Открыто не из Telegram";
+        }
+    </script>
+</body>
+</html>
 
